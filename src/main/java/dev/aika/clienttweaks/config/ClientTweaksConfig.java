@@ -26,9 +26,6 @@ public class ClientTweaksConfig {
 
     private PingFpsHudConfig pingFpsHud = new PingFpsHudConfig();
     private NumericPingConfig numericPing = new NumericPingConfig();
-    //? if status_icons {
-    /*private StatusIconsConfig statusIcons = new StatusIconsConfig();
-    *///?}
 
     private Set<String> disabledMixins = new LinkedHashSet<>();
 
@@ -84,24 +81,4 @@ public class ClientTweaksConfig {
             }
         }
     }
-
-    //? if status_icons {
-    /*@Getter @Setter
-    @Accessors(fluent = true)
-    public static class StatusIconsConfig {
-        private boolean showOnFire = true;
-        private boolean showFreezing = true;
-        private Anchor anchor = Anchor.TOP_RIGHT;
-        private int offsetX = -5;
-        private int offsetY = 5;
-        private int iconSize = 18;
-        private int iconSpacing = 2;
-
-        public enum Anchor {
-            TOP_LEFT, TOP_CENTER, TOP_RIGHT,
-            MIDDLE_LEFT, CENTER, MIDDLE_RIGHT,
-            BOTTOM_LEFT, BOTTOM_CENTER, BOTTOM_RIGHT
-        }
-    }
-    *///?}
 }

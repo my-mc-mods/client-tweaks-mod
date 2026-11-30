@@ -3,9 +3,6 @@ package dev.aika.clienttweaks;
 //? if neoforge {
 /*import dev.aika.clienttweaks.compat.ClothConfigIntegration;
 import dev.aika.clienttweaks.event.ClientEvents;
-//? if status_icons {
-/^import dev.aika.clienttweaks.feature.StatusIconsHud;
-^///?}
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -44,13 +41,6 @@ public final class ClientTweaksModNeoForge {
             ClientEvents.onClientStarted(); ^///?}
             ClientEvents.onEndClientTick(Minecraft.getInstance());
         }
-
-        //? if status_icons {
-        /^@SubscribeEvent
-        public static void onRenderGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
-            StatusIconsHud.render(event.getGuiGraphics(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
-        }
-        ^///?}
     }
 }
 *///?}
