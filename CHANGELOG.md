@@ -21,6 +21,8 @@
   installed.
 - **Client Ping Refresh** now matches your own player list entry by server-assigned UUID instead of launcher username,
   and binds active ping samples to the current server connection so switching servers never carries over stale latency.
+- **Remove Realms button** now hides the Realms button even when multiplayer is disabled, keeps title screen button
+  layout consistent on 1.21.1, and supports all Mod Menu button styles.
 
 # 0.1.0 - 2026-11-07
 

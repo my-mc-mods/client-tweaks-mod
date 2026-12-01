@@ -1,69 +1,77 @@
 package dev.aika.clienttweaks.mixin.RemoveRealmsButton;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+//? if >=1.21.11 {
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+//?} else
+//import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.mojang.realmsclient.gui.screens.RealmsNotificationsScreen;
+import dev.aika.clienttweaks.compat.ModMenuTitleScreenCompat;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.PlainTextContents;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.List;
-
 @Mixin(TitleScreen.class)
-public abstract class TitleScreenMixin extends Screen {
+public abstract class TitleScreenMixin {
     @Shadow private RealmsNotificationsScreen realmsNotificationsScreen;
-
-    protected TitleScreenMixin(Component title) {
-        super(title);
-    }
 
     @Inject(method = "realmsNotificationsEnabled", at = @At("HEAD"))
     public void realmsNotificationsEnabled(CallbackInfoReturnable<Boolean> cir) {
         this.realmsNotificationsScreen = null;
     }
 
-    //? if >=1.21.11 {
-    @Inject(method = "createNormalMenuOptions", at = @At("RETURN"), cancellable = true)
-    private void createNormalMenuOptions(int topPos, int spacing, CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(cir.getReturnValue() - spacing);
-    } //?} else {
-    /*@org.spongepowered.asm.mixin.injection.ModifyArg(method = "init", index = 0, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/screens/TitleScreen;createNormalMenuOptions(II)V"))
-    private int createNormalMenuOptions(int spacing) {
-        return spacing + 24;
-    } *///?}
-
-    @Inject(method = "init", at = @At("RETURN"))
-    private void init(CallbackInfo ci) {
-        final List<Button> buttons = this.children().stream()
-                .filter(e -> e instanceof Button)
-                .map(e -> (Button) e).toList();
-        final Button multiplayer = buttons.stream()
-                .filter(btn -> btn.getMessage().getContents() instanceof TranslatableContents contents
-                        && contents.getKey().equals("menu.multiplayer"))
-                .findFirst().orElse(null);
-        buttons.forEach(btn -> {
-            if (!btn.isActive()) return;
-            if (btn.getMessage().getContents() instanceof TranslatableContents contents) {
-                if (contents.getKey().equals("fml.menu.mods") && multiplayer != null) {
-                    btn.setY(multiplayer.getY() + 24);
-                } else if (contents.getKey().equals("menu.online")) {
-                    //? if <=26.3 {
-                    btn.visible = false; //?} else
-                    //btn.setVisible(false);
-                    btn.setFocused(false);
+    @WrapOperation(
+        method = "createNormalMenuOptions",
+        slice = @Slice(from = @At(value = "CONSTANT", args = "stringValue=menu.online")),
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/TitleScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"
+        )
+    )
+    private GuiEventListener hideRealmsButton(
+        TitleScreen instance, GuiEventListener widget, Operation<GuiEventListener> original
+    ) {
+        ModMenuTitleScreenCompat.clearDeferred(instance);
+        if (widget instanceof Button button) {
+            switch (ModMenuTitleScreenCompat.resolveAction()) {
+                case HIDE_AND_COMPACT -> ModMenuTitleScreenCompat.hideButton(button);
+                case DEFER_SHRINK -> ModMenuTitleScreenCompat.deferShrink(instance, button);
+                case SKIP -> {
                 }
-            } else if (btn.getMessage().getContents() instanceof PlainTextContents contents
-                    && contents.text().equals("Create Test World")) {
-                if (multiplayer != null) btn.setY(multiplayer.getY() + 24);
             }
-        });
+        }
+        return original.call(instance, widget);
     }
+
+    //? if >=1.21.11 {
+    @ModifyReturnValue(method = "createNormalMenuOptions", at = @At("RETURN")) @SuppressWarnings("LocalMayUseName")
+    private int compactNormalMenuBottom(int original, @Local(argsOnly = true, ordinal = 1) int spacing) {
+        return ModMenuTitleScreenCompat.resolveAction() == ModMenuTitleScreenCompat.Action.HIDE_AND_COMPACT
+            ? original - spacing
+            : original;
+    } //?} else {
+    /*@WrapOperation(
+        method = "init",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/TitleScreen;createNormalMenuOptions(II)V"
+        ))
+    private void compactNormalMenuBottom(
+        TitleScreen instance, int y, int rowHeight,
+        Operation<Void> original,
+        @Local(ordinal = 3) LocalIntRef topPos
+    ) {
+        original.call(instance, y, rowHeight);
+        if (ModMenuTitleScreenCompat.resolveAction() == ModMenuTitleScreenCompat.Action.HIDE_AND_COMPACT) {
+            topPos.set(topPos.get() - rowHeight);
+        }
+    } *///?}
 }
