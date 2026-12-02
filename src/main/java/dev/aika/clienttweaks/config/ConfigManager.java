@@ -71,6 +71,7 @@ public final class ConfigManager<T> implements Supplier<T> {
                 loaded = GSON.fromJson(reader, configClass);
             }
             if (loaded == null) throw new JsonParseException("Config is empty or null");
+            if (loaded instanceof ClientTweaksConfig settings) settings.normalize();
             config = loaded;
         } catch (IOException | RuntimeException e) {
             Constants.LOG.error("Failed to read config file: {}", source, e);

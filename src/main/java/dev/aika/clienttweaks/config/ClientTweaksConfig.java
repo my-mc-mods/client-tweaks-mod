@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -28,6 +29,14 @@ public class ClientTweaksConfig {
     private NumericPingConfig numericPing = new NumericPingConfig();
 
     private Set<String> disabledMixins = new LinkedHashSet<>();
+
+    void normalize() {
+        if (numericPing == null) numericPing = new NumericPingConfig();
+        if (numericPing.rules == null) numericPing.rules = new NumericPingConfig().rules;
+        else numericPing.rules = new ArrayList<>(numericPing.rules.stream()
+                .filter(rule -> rule != null && rule.range != null && rule.color != null)
+                .toList());
+    }
 
     @Getter @Setter
     @Accessors(fluent = true)
