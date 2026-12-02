@@ -14,13 +14,12 @@ public class Unfocused {
     public void onWindowFocusChanged(boolean focused) {
         if (!ClientEvents.isInitialized()) return;
 
-        final var mc = Minecraft.getInstance();
-
-        final int unfocusedFpsLimit = ModConfig.get().unfocusedFpsLimit();
-        if (unfocusedFpsLimit > 0) {
-            setFramerateLimit(focused ? mc.options.framerateLimit().get() : unfocusedFpsLimit);
-        }
         if (ModConfig.get().unfocusedMute()) setMuted(!focused);
+    }
+
+    public int limitFramerate(int vanillaLimit) {
+        final int limit = ModConfig.get().unfocusedFpsLimit();
+        return limit > 0 && !Minecraft.getInstance().isWindowActive() ? Math.min(vanillaLimit, limit) : vanillaLimit;
     }
 
     private void setMuted(boolean value) {
@@ -44,8 +43,4 @@ public class Unfocused {
         });*///?}
     }
 
-    private void setFramerateLimit(int limit) {
-        Minecraft.getInstance()./*? if >1.21.1 {*/getFramerateLimitTracker()/*?} else {*//*getWindow()*//*?}*/
-            .setFramerateLimit(limit);
-    }
 }

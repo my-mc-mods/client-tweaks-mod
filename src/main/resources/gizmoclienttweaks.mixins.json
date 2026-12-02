@@ -22,6 +22,7 @@
     "PingFpsHud.ChatScreenMixin",
     "PingFpsHud.HudMixin",
     "RemoveRealmsButton.TitleScreenMixin",
+    "Unfocused.FramerateLimitMixin",
     "Unfocused.SoundEngineMixin",
     "Unfocused.WindowMixin"
   ]
