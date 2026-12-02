@@ -3,6 +3,7 @@ package dev.aika.clienttweaks.config;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import dev.aika.clienttweaks.Constants;
 import dev.aika.clienttweaks.config.bind.ColorTypeAdapter;
 import dev.aika.clienttweaks.config.bind.NumberExpressionTypeAdapter;
@@ -57,16 +58,22 @@ public final class ConfigManager<T> implements Supplier<T> {
     public ConfigManager<T> load() {
         migrateLegacyConfigIfNeeded();
 
-        if (!Files.exists(configFile)) {
+        if (Files.notExists(configFile)) {
             config = configClass.getConstructor().newInstance();
             save();
             return this;
         }
 
-        try (Reader reader = Files.newBufferedReader(configFile)) {
-            config = GSON.fromJson(reader, configClass);
-        } catch (IOException e) {
+        try {
+            final T loaded;
+            try (Reader reader = Files.newBufferedReader(configFile)) {
+                loaded = GSON.fromJson(reader, configClass);
+            }
+            if (loaded == null) throw new JsonParseException("Config is empty or null");
+            config = loaded;
+        } catch (IOException | RuntimeException e) {
             Constants.LOG.error("Failed to read config file: {}", configFile, e);
+            if (config == null) config = configClass.getConstructor().newInstance();
         }
         return this;
     }
