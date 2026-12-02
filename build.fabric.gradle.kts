@@ -15,7 +15,6 @@ dependencies {
     annotationProcessor(libs.lombok)
 
     val fabricApiModules = mutableSetOf<String>()
-    fabricApiModules.add("fabric-rendering-v1")
     fabricApiModules.add("fabric-lifecycle-events-v1")
 
     // Mod Menu

@@ -35,7 +35,7 @@ public final class ModMenuTitleScreenCompat {
 
     public static void register() {
         //? if fabric && modmenu {
-        if (ModLoaderAccess.INSTANCE.isModLoaded("modmenu")) {
+        if (isCompatAvailable()) {
             Impl.register();
         }
         //?}
@@ -43,7 +43,7 @@ public final class ModMenuTitleScreenCompat {
 
     public static Action resolveAction() {
         //? if fabric && modmenu {
-        if (ModLoaderAccess.INSTANCE.isModLoaded("modmenu")) {
+        if (isCompatAvailable()) {
             return Impl.resolveAction();
         }
         //?}
@@ -52,7 +52,7 @@ public final class ModMenuTitleScreenCompat {
 
     public static void deferShrink(Screen screen, Button realmsButton) {
         //? if fabric && modmenu {
-        if (ModLoaderAccess.INSTANCE.isModLoaded("modmenu")) {
+        if (isCompatAvailable()) {
             Impl.deferShrink(screen, realmsButton);
         }
         //?}
@@ -60,10 +60,20 @@ public final class ModMenuTitleScreenCompat {
 
     public static void clearDeferred(Screen screen) {
         //? if fabric && modmenu {
-        if (ModLoaderAccess.INSTANCE.isModLoaded("modmenu")) {
+        if (isCompatAvailable()) {
             Impl.clearDeferred(screen);
         }
         //?}
+    }
+
+    private static boolean isCompatAvailable() {
+        //? if fabric && modmenu {
+        if (ModLoaderAccess.INSTANCE.isModLoaded("modmenu")
+            && ModLoaderAccess.INSTANCE.isModLoaded("fabric-screen-api-v1")) {
+            return true;
+        }
+        //?}
+        return false;
     }
 
     //? if fabric && modmenu {

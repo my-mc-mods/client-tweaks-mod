@@ -23,11 +23,11 @@
   "depends": {
     "fabricloader": "*",
     "minecraft": "${minecraft_compat}",
-    "fabric-rendering-v1": "*",
     "fabric-lifecycle-events-v1": "*"
   },
   "suggests": {
-    "cloth-config2": "*"
+    "cloth-config2": "*",
+    "fabric-screen-api-v1": "*"
   },
   "accessWidener": "gizmoclienttweaks.ct"
 }
