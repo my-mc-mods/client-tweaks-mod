@@ -55,6 +55,7 @@
   "config.gizmoclienttweaks.numeric_ping.rules.rule": "Rule",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.range": "Range",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.range.@tooltip": "Ping range this rule matches, e.g. `>=100 <=200`. Use `*` to match any ping",
+  "config.gizmoclienttweaks.numeric_ping.rules.rule.range.@error": "Invalid range expression (e.g. `>=100 <=200` or `*`).",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.color": "Color",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.color.@tooltip": "Color used for the ping value when this rule matches",
   "config.gizmoclienttweaks.mixins": "Mixins",

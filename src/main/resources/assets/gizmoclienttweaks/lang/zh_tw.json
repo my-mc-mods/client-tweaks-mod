@@ -55,6 +55,7 @@
   "config.gizmoclienttweaks.numeric_ping.rules.rule": "規則",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.range": "範圍",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.range.@tooltip": "此規則符合的延遲範圍，例如 `>=100 <=200`。使用 `*` 符合所有延遲",
+  "config.gizmoclienttweaks.numeric_ping.rules.rule.range.@error": "無效的範圍表達式（例如 `>=100 <=200` 或 `*`）。",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.color": "顏色",
   "config.gizmoclienttweaks.numeric_ping.rules.rule.color.@tooltip": "此規則符合時延遲數值使用的顏色",
   "config.gizmoclienttweaks.mixins": "Mixins",

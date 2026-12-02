@@ -230,6 +230,15 @@ public class ModClothConfigScreen {
                         Component.translatable("config.gizmoclienttweaks.numeric_ping.rules.rule.range"),
                         rule.range().toString())
                     .setSaveConsumer(value -> rule.range(NumberExpression.parse(value)))
+                    .setErrorSupplier(value -> {
+                        try {
+                            NumberExpression.parse(value);
+                            return Optional.empty();
+                        } catch (IllegalArgumentException e) {
+                            return Optional.of(Component.translatable(
+                                    "config.gizmoclienttweaks.numeric_ping.rules.rule.range.@error"));
+                        }
+                    })
                     .setTooltip(maybeTooltip(
                         Component.translatable("config.gizmoclienttweaks.numeric_ping.rules.rule.range.@tooltip")))
                     .build(),
