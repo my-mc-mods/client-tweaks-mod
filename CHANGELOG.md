@@ -14,6 +14,7 @@
   0.1.0 is migrated automatically on first launch.
 - Writes `config/gizmoclienttweaks/available_mixins.txt` listing mixin class names that can be added to
   `disabled_mixins` in the config.
+- On Fabric, the unused `fabric-rendering-v1` dependency is removed, and `fabric-screen-api-v1` remains optional.
 
 ## Fixed
 
@@ -23,6 +24,13 @@
   and binds active ping samples to the current server connection so switching servers never carries over stale latency.
 - **Remove Realms button** now hides the Realms button even when multiplayer is disabled, keeps title screen button
   layout consistent on 1.21.1, and supports all Mod Menu button styles.
+- An unreadable or invalid config now falls back to defaults at startup and keeps the last valid settings when
+  reloaded. A failed 0.1.0 migration still uses the old file when it can be read.
+- If saving the config fails, the old file is kept and a notification explains the failure.
+- **Numeric ping** now skips incomplete rules instead of breaking the display, and the config screen rejects an invalid
+  range before saving.
+- **Client Ping Refresh** now updates correctly on NeoForge 1.21.1.
+- **Unfocused FPS limit** now also applies on the title screen.
 
 # 0.1.0 - 2026-11-07
 
