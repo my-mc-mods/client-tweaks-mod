@@ -36,9 +36,10 @@ public final class ClientTweaksModNeoForge {
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent.Post event) {
             //? if <1.21.11 {
-            /^if (initialized) return;
-            initialized = true;
-            ClientEvents.onClientStarted(); ^///?}
+            /^if (!initialized) {
+                initialized = true;
+                ClientEvents.onClientStarted();
+            } ^///?}
             ClientEvents.onEndClientTick(Minecraft.getInstance());
         }
     }
