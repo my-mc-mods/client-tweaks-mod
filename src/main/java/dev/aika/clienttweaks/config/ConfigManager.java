@@ -57,9 +57,9 @@ public final class ConfigManager<T> implements Supplier<T> {
     @SuppressWarnings("UnusedReturnValue")
     @SneakyThrows
     public ConfigManager<T> load() {
-        migrateLegacyConfigIfNeeded();
+        final Path source = migrateLegacyConfigIfNeeded();
 
-        if (Files.notExists(configFile)) {
+        if (source.equals(configFile) && Files.notExists(configFile)) {
             config = configClass.getConstructor().newInstance();
             save();
             return this;
@@ -67,13 +67,13 @@ public final class ConfigManager<T> implements Supplier<T> {
 
         try {
             final T loaded;
-            try (Reader reader = Files.newBufferedReader(configFile)) {
+            try (Reader reader = Files.newBufferedReader(source)) {
                 loaded = GSON.fromJson(reader, configClass);
             }
             if (loaded == null) throw new JsonParseException("Config is empty or null");
             config = loaded;
         } catch (IOException | RuntimeException e) {
-            Constants.LOG.error("Failed to read config file: {}", configFile, e);
+            Constants.LOG.error("Failed to read config file: {}", source, e);
             if (config == null) config = configClass.getConstructor().newInstance();
         }
         return this;
@@ -104,15 +104,17 @@ public final class ConfigManager<T> implements Supplier<T> {
         }
     }
 
-    private void migrateLegacyConfigIfNeeded() {
-        if (Files.exists(configFile) || !Files.exists(legacyConfigFile)) return;
+    private Path migrateLegacyConfigIfNeeded() {
+        if (!Files.notExists(configFile) || Files.notExists(legacyConfigFile)) return configFile;
 
         try {
             Files.createDirectories(configDirectory);
             Files.move(legacyConfigFile, configFile);
             Constants.LOG.info("Migrated config from {} to {}", legacyConfigFile, configFile);
-        } catch (IOException e) {
+            return configFile;
+        } catch (IOException | SecurityException e) {
             Constants.LOG.error("Failed to migrate config from {} to {}", legacyConfigFile, configFile, e);
+            return legacyConfigFile;
         }
     }
 }
