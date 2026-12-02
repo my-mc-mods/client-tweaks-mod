@@ -18,6 +18,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.function.Supplier;
 
 public final class ConfigManager<T> implements Supplier<T> {
@@ -78,15 +79,28 @@ public final class ConfigManager<T> implements Supplier<T> {
         return this;
     }
 
-    public void save() {
-        final var configStr = GSON.toJson(config);
+    public boolean save() {
+        Path tempFile = null;
         try {
+            final var configStr = GSON.toJson(config);
             Files.createDirectories(configDirectory);
-            try (Writer writer = Files.newBufferedWriter(configFile)) {
+            tempFile = Files.createTempFile(configDirectory, configFile.getFileName().toString(), ".tmp");
+            try (Writer writer = Files.newBufferedWriter(tempFile)) {
                 writer.write(configStr);
             }
-        } catch (IOException e) {
+            Files.move(tempFile, configFile, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } catch (IOException | RuntimeException e) {
             Constants.LOG.error("Failed to write config file {}", configFile, e);
+            return false;
+        } finally {
+            if (tempFile != null) {
+                try {
+                    Files.deleteIfExists(tempFile);
+                } catch (IOException | RuntimeException e) {
+                    Constants.LOG.error("Failed to remove temporary config file {}", tempFile, e);
+                }
+            }
         }
     }
 

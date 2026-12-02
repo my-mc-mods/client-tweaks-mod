@@ -21,8 +21,8 @@ public class ModConfig {
         return getConfig().get();
     }
 
-    public void save() {
-        getConfig().save();
+    public boolean save() {
+        return getConfig().save();
     }
 
     public void load() {

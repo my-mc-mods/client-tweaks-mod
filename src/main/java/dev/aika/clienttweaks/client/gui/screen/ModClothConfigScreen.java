@@ -17,6 +17,8 @@ import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import me.shedaniel.clothconfig2.gui.AbstractConfigScreen;
 import me.shedaniel.clothconfig2.gui.entries.MultiElementListEntry;
 import me.shedaniel.clothconfig2.gui.entries.NestedListListEntry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -32,7 +34,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class ModClothConfigScreen {
-    private static final List<Runnable> savingRunnable = List.of(ModConfig::save);
+    private static final List<Runnable> savingRunnable = List.of(ModClothConfigScreen::saveConfig);
+
+    private static void saveConfig() {
+        if (!ModConfig.save()) showSaveFailedToast();
+    }
+
+    private static void showSaveFailedToast() {
+        final var minecraft = Minecraft.getInstance();
+        final var title = Component.translatable("config.gizmoclienttweaks.save_failed");
+        final var message = Component.translatable("config.gizmoclienttweaks.save_failed.message");
+        //? if >=26.2 {
+        /*SystemToast.add(minecraft.gui.toastManager(), new SystemToast.SystemToastId(), title, message); *///?} elif >1.21.1 {
+        SystemToast.add(minecraft.getToastManager(), new SystemToast.SystemToastId(), title, message);
+        //?} else {
+        /*SystemToast.add(minecraft.getToasts(), new SystemToast.SystemToastId(), title, message); *///?}
+    }
 
     @SuppressWarnings("UnstableApiUsage")
     public static Screen create(Screen parent) {

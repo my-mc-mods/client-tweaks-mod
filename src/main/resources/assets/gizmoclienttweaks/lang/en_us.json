@@ -4,6 +4,8 @@
   "gui.gizmoclienttweaks.cloth_config_warning.message": "Installing §lCloth Config API§r allows you to edit this mod's configuration through a graphical interface, but it doesn't appear to be installed.\n\nDon't worry! You can still edit the %s file manually, then click the §a§lLoad Config§r button below to reload the configuration.",
   "gui.gizmoclienttweaks.cloth_config_warning.load_config": "Load Config",
   "gui.gizmoclienttweaks.cloth_config_warning.open_config_folder": "Open Config Folder",
+  "config.gizmoclienttweaks.save_failed": "Save Failed",
+  "config.gizmoclienttweaks.save_failed.message": "Could not write the config file.",
   "config.gizmoclienttweaks.@disabled": "Disabled",
   "config.gizmoclienttweaks.@slider.fps": "%s FPS",
   "config.gizmoclienttweaks.@slider.seconds": "%s seconds",
