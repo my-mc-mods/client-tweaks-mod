@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
 ### Added
 
 - **Live Ping/FPS HUD** — displays live FPS and ping in a configurable corner while playing or chatting, hiding in the
@@ -42,6 +44,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   range before saving.
 - **Client Ping Refresh** now updates correctly on NeoForge 1.21.1.
 - **Unfocused FPS limit** now also applies on the title screen.
+- The Fabric build for Minecraft 1.21 and 1.21.1 now declares only those versions as compatible.
 
 ## [0.1.0] - 2026-11-06
 
@@ -72,5 +75,6 @@ plus 26.4 snapshots on Fabric.
 Settings are stored in `config/gizmoclienttweaks/gizmoclienttweaks.json`. Cloth Config and Mod Menu are optional; the
 mod works without them.
 
-[Unreleased]: https://github.com/my-mc-mods/client-tweaks-mod/compare/a88980c...main
+[Unreleased]: https://github.com/my-mc-mods/client-tweaks-mod/compare/v1.0.0...main
+[1.0.0]: https://github.com/my-mc-mods/client-tweaks-mod/compare/a88980c...v1.0.0
 [0.1.0]: https://www.curseforge.com/minecraft/mc-mods/clienttweaks/files/9467854

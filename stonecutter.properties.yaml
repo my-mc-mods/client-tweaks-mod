@@ -3,7 +3,7 @@ mod:
   id: "gizmoclienttweaks"
   name: "Gizmo's Client Tweaks"
   group: "dev.aika.clienttweaks"
-  version: "1.0.0-SNAPSHOT"
+  version: "1.0.0"
   license: "MIT" # https://spdx.org/licenses/
   authors: [ "Gizmo" ]
   contributors: [ ]
@@ -48,7 +48,7 @@ loomx.loom_version: "1.19.3"
 
 fabric:
   "1.21.1":
-    mod.mc_compat: ">1.21- <=1.21.2" # https://dexman545.github.io/outlet-database/floaderValidator
+    mod.mc_compat: ">=1.21 <=1.21.1" # https://dexman545.github.io/outlet-database/floaderValidator
     deps:
       fabric_api: "0.116.17+1.21.1" # https://fabricmc.net/develop/
       modmenu: "11.0.5" # https://modrinth.com/mod/modmenu/versions

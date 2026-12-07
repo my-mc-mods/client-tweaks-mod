@@ -127,7 +127,7 @@ publishMods {
     if (modrinthProjectId != null) {
         modrinth {
             projectId.set(modrinthProjectId)
-            accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
+            accessToken.set(providers.environmentVariable("MODRINTH_TOKEN").orElse(providers.gradleProperty("MODRINTH_TOKEN")))
 
             compatibleVersions.forEach {
                 // CurseForge accepts snapshot aliases; Modrinth requires the exact snapshot identifier.
