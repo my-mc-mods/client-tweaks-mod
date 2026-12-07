@@ -149,8 +149,6 @@ tasks {
         group = "build"
         description = "Builds mod jars and copies results to `build/libs/{mod version}/`"
 
-        dependsOn("shadowJar")
-
         inputs.property("version", "mod.version"())
         from(modJar)
         into(collectedLibs)

@@ -1,12 +1,19 @@
-# Unreleased
+# Changelog
 
-## Added
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
 
 - **Live Ping/FPS HUD** — displays live FPS and ping in a configurable corner while playing or chatting, hiding in the
   top corners when the F3 debug screen is open. Enabled by default, with options for either metric alone, compact or
   labeled text, and a 50–200% scale.
 
-## Changed
+### Changed
 
 - The Mixins page now groups mixins by feature and only lists those available for the current Minecraft version and
   installed dependencies.
@@ -14,9 +21,13 @@
   0.1.0 is migrated automatically on first launch.
 - Writes `config/gizmoclienttweaks/available_mixins.txt` listing mixin class names that can be added to
   `disabled_mixins` in the config.
-- On Fabric, the unused `fabric-rendering-v1` dependency is removed, and `fabric-screen-api-v1` remains optional.
+- On Fabric, the title screen integration now requires both Mod Menu and the optional `fabric-screen-api-v1` module.
 
-## Fixed
+### Removed
+
+- Removed the unused `fabric-rendering-v1` dependency on Fabric.
+
+### Fixed
 
 - On NeoForge, the multiplayer server list no longer marks servers as incompatible because they don't have this mod
   installed.
@@ -32,12 +43,12 @@
 - **Client Ping Refresh** now updates correctly on NeoForge 1.21.1.
 - **Unfocused FPS limit** now also applies on the title screen.
 
-# 0.1.0 - 2026-11-07
+## [0.1.0] - 2026-11-06
 
 First release of the client-side mod, for Minecraft 1.21.1, 1.21.11, 26.1.x, 26.2 and 26.3 on Fabric and NeoForge,
 plus 26.4 snapshots on Fabric.
 
-## Added
+### Added
 
 - **Numeric ping** — shows the latency next to the connection bars in the player list, with an option to hide the bars.
   The color comes from the first matching rule; rules are expressions such as `> 600`, `>= 0` or `*`, each with its own
@@ -60,3 +71,6 @@ plus 26.4 snapshots on Fabric.
 
 Settings are stored in `config/gizmoclienttweaks/gizmoclienttweaks.json`. Cloth Config and Mod Menu are optional; the
 mod works without them.
+
+[Unreleased]: https://github.com/my-mc-mods/client-tweaks-mod/compare/a88980c...main
+[0.1.0]: https://www.curseforge.com/minecraft/mc-mods/clienttweaks/files/9467854

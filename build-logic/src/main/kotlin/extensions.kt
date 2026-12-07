@@ -39,7 +39,7 @@ private fun TaskProvider<*>.archiveFile(): Provider<RegularFile> =
 
 val Project.modJar
     get() = when {
-        !isFabric || sc(project).current.parsed >= "26.1" -> project.tasks.named<Jar>("jar").archiveFile()
+        !isFabric || sc(project).current.parsed >= "26.1" -> project.tasks.named<Jar>("shadowJar").archiveFile()
         else -> project.tasks.named("remapJar").archiveFile()
     }
 
@@ -51,15 +51,16 @@ fun RepositoryHandler.strictMaven(url: String, alias: String, vararg groups: Str
 /**
  * Extracts the body of the `CHANGELOG.md` section that belongs to the given mod version.
  *
- * The section is the part under the heading that mentions [version] (e.g. `# 0.1.0 - 2026-11-07`),
- * up until the next heading of the same or a higher level.
+ * The section is the part under the heading that mentions [version] (e.g. `## [0.1.0] - 2026-11-06`),
+ * up until the next heading of the same or a higher level, excluding the changelog's footer links.
  * Returns `null` when the changelog file or the matching section does not exist.
  */
 fun Project.changelogSection(version: String): String? {
     val file = rootProject.file("CHANGELOG.md")
     if (!file.exists()) return null
 
-    val lines = file.readLines()
+    val linkDefinition = Regex("^ {0,3}\\[[^\\]]+]:\\s+\\S.*$")
+    val lines = file.readLines().dropLastWhile { it.isBlank() || linkDefinition.matches(it) }
     val target = version.removeSuffix("-SNAPSHOT").removePrefix("v")
     val heading = Regex("^(#{1,6})\\s+(.+?)\\s*$")
     val versionToken = Regex("\\d+(?:\\.\\d+)*(?:[-+][0-9A-Za-z.\\-]+)?")
